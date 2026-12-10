@@ -1,0 +1,28 @@
+﻿@model List<Registration>
+
+<div class="container mt-5">
+
+    <h2>Registration History</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Name</th>
+            <th>BikeId</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CustomerName</td>
+                <td>@item.BikeId</td>
+                <td>@item.RegistrationType</td>
+                <td>@item.Status</td>
+                <td>@item.Date</td>
+            </tr>
+        }
+    </table>
+
+</div>
