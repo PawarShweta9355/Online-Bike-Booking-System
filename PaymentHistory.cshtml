@@ -1,0 +1,34 @@
+﻿@model List<BikeShowroom.Models.Payment>
+
+<h2>Payment History</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Mobile</th>
+        <th>Bike Id</th>
+        <th>Amount</th>
+        <th>Down Payment</th>
+        <th>Remaining</th>
+        <th>Date</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.FullName</td>
+            <td>@item.Mobile</td>
+            <td>@item.BikeId</td>
+            <td>₹@item.Amount</td>
+            <td>₹@item.DownPayment</td>
+            <td>₹@item.RemainingAmount</td>
+            <td>@item.PaymentDate</td>
+            @* <td>@(item.EMIOption ? item.EMIMonths + " Months" : "No")</td> *@
+            <td>
+                @(item.EMIOption == "EMI"
+                    ? item.EMIMonths + " Months"
+                    : "No EMI")
+            </td>
+        </tr>
+    }
+</table>

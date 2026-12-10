@@ -1,46 +1,68 @@
-﻿@model BikeShowroom.Models.Bike
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model BikeShowroom.Models.Bike
 
-<h2>Add Bike</h2>
+<div class="container mt-5">
 
-@* <form asp-action="Create"> *@
-<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <h2>Add Bike</h2>
 
-    <div class="mb-3">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+
         <label>Name</label>
         <input asp-for="Name" class="form-control" />
-    </div>
 
-    <div class="mb-3">
-        <label>Type</label>
-        <input asp-for="Type" class="form-control" />
-    </div>
+        <div class="mb-3">
+            <label class="form-label">Bike Type</label>
 
-    @* <div class="mb-3"> *@
-    @*     <label>Price</label> *@
-    @*     <input asp-for="PricePerDay" class="form-control" /> *@
-    @* </div> *@
+            <select asp-for="Type" class="form-control">
 
-    <div class="form-group">
-        <label>Price</label>
-        <input asp-for="Price" class="form-control" />
-    </div>
+                <option value="Motorcycle">Motorcycle</option>
 
-    <div class="mb-3">
+                <option value="Scooter">Scooter</option>
+
+            </select>
+        </div>
+
         <label>Engine</label>
         <input asp-for="EngineCC" class="form-control" />
-    </div>
 
-    <div class="mb-3">
         <label>Mileage</label>
         <input asp-for="Mileage" class="form-control" />
-    </div>
 
-    <div class="mb-3">
-        <label>Image Path</label>
-        @* <input asp-for="Image" class="form-control" placeholder="image/bike1.jpg" /> *@
-        <input type="file" name="imageFile" class="form-control" />
-    </div>
+        <label>Price</label>
+        @* <input asp-for="PricePerDay" class="form-control" /> *@
+        <input asp-for="Price" class="form-control" />
 
-    <button type="submit" class="btn btn-success">Save</button>
 
-</form>
+        
+        <div class="form-group">
+            <label>Upload Image</label>
+            <input type="file" asp-for="ImageFile" class="form-control" />
+        </div>
+
+        <label>Description</label>
+        <textarea name="Description" class="form-control" rows="4" placeholder="Enter bike description"></textarea>
+
+        <br>
+        @* <label>Colour</label> *@
+
+        @* <select asp-for="Colour" class="form-control"> *@
+        @*     <option value="">Select Colour</option> *@
+        @*     <option>Red</option> *@
+        @*     <option>Black</option> *@
+        @*     <option>Blue</option> *@
+        @*     <option>White</option> *@
+        @*     <option>Grey</option> *@
+        @*     <option>Green</option> *@
+        @* </select> *@
+
+       
+
+        <button class="btn btn-success">Add Bike</button>
+
+    </form>
+
+</div>

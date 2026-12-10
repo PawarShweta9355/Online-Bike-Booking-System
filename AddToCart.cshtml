@@ -1,0 +1,51 @@
+﻿@model BikeShowroom.Models.Bike
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+            <div class="card p-4 shadow text-center">
+
+                <h3 class="mb-3">🛒 Your Cart</h3>
+
+                <img src="@Model.Image" class="img-fluid mb-3" style="height:200px; object-fit:contain;" />
+
+                <h4>@Model.Name</h4>
+
+                <p><b>Engine:</b> @Model.EngineCC</p>
+                <p><b>Mileage:</b> @Model.Mileage</p>
+
+                <h3 class="text-success">₹@Model.Price</h3>
+
+                @* <a href="/Payment/Payment/@Model.BikeId" class="btn btn-success mt-3 w-100"> *@
+                 @* <a href="/Bike/Payment/@Model.BikeId" class="btn btn-success mt-3 w-100">  *@
+                 @*     Proceed to Payment  *@
+                 @* </a>  *@
+
+                 @* <a asp-controller="Bike"  *@
+                 @*   asp-action="Payment"  *@
+                 @*    asp-route-id="@Model.BikeId"  *@
+                 @*   class="btn btn-success mt-3 w-100">  *@
+
+                 @*     Proceed to Payment  *@
+
+                 @* </a>  *@
+
+                <a asp-controller="Bike"
+                   asp-action="CustomerForm"
+                   asp-route-id="@Model.BikeId"
+                   class="btn btn-success mt-3 w-100">
+
+                    Buy Now
+
+                </a>
+
+                <a href="/Bike/Index" class="btn btn-secondary mt-2 w-100">
+                    Continue Shopping
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>

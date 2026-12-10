@@ -1,0 +1,269 @@
+﻿
+
+
+
+
+
+@* new code *@
+
+@model BikeShowroom.Models.Bike
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4 rounded">
+
+        <h2 class="text-success mb-4">
+            Payment Details
+        </h2>
+
+        <form asp-action="Payment" asp-controller="Bike" method="post">
+
+            <input type="hidden"
+                   name="BikeId"
+                   value="@Model.BikeId" />
+
+            <input type="hidden"
+                   id="TotalAmount"
+                   name="Amount"
+                   @* value="@Model.PricePerDay" *@
+                   value="@Model.Price" />
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <div class="mb-3">
+                        <label>FullName</label>
+
+                        <input type="text"
+                               name="FullName"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="Email"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Mobile</label>
+
+                        <input type="text"
+                               name="Mobile"
+                               class="form-control"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Bank Name</label>
+
+                        <input type="text"
+                               name="BankName"
+                               class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Total Amount</label>
+
+                        <input type="text"
+                               class="form-control"
+                               @* value="@Model.PricePerDay" *@
+                               value="@Model.Price"
+                               readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Down Payment</label>
+
+                        <input type="number"
+                               id="DownPayment"
+                               name="DownPayment"
+                               class="form-control"
+                               onkeyup="calculateEMI()" />
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>EMI Option</label>
+
+                        <select name="EMIOption"
+                                id="EMIOption"
+                                class="form-control"
+                                onchange="calculateEMI()">
+
+                            <option value="No EMI">
+                                No EMI
+                            </option>
+
+                            <option value="EMI">
+                                EMI
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>EMI Months</label>
+
+                        <select name="EMIMonths"
+                                id="EMIMonths"
+                                class="form-control"
+                                onchange="calculateEMI()">
+                                
+                             <option value="NO EMI">NO EMI</option>
+                            <option value="12">12 Months</option>
+                            <option value="8">8 Months</option>
+                            <option value="6">6 Months</option>
+                            <option value="4">4 Months</option>
+                            <option value="1">1 Month</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>MonthlyEMI</label>
+
+                        <input type="text" id="MonthlyEMI" 
+                            name="MonthlyAmount" 
+                            class="form-control" readonly />
+
+                    </div>
+
+                </div>
+
+                @* <!-- QR SECTION --> *@
+
+                @* <div class="col-md-6 text-center"> *@
+
+                @*     <h4>@Model.Name</h4> *@
+
+                @*     <h3 class="text-primary"> *@
+                @*         @* ₹@Model.PricePerDay *@ 
+                @*         ₹@Model.Price *@
+                @*     </h3> *@
+
+@*                     <img src="~/images/G-pay scanner.jpeg *@
+@* " *@
+@*                          width="300" *@
+@*                          class="img-fluid border p-2 rounded" /> *@
+
+@*                     <p class="mt-3"> *@
+@*                         Scan QR to Pay *@
+@*                     </p> *@
+
+                </div>
+
+                
+
+                <div class="form-check mt-4">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="paymentCheck"
+                           required />
+
+                    <label class="form-check-label" for="paymentCheck">
+
+                        I Have Completed Payment Details
+
+                    </label>
+
+                </div>
+
+                <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+                <button id="rzp-button1" class="btn btn-success">
+                    Pay Now
+                </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+    function calculateEMI() {
+
+        var total =
+            parseFloat(
+                document.getElementById("TotalAmount").value
+            );
+
+        var down =
+            parseFloat(
+                document.getElementById("DownPayment").value
+            ) || 0;
+
+        var emiOption =
+            document.getElementById("EMIOption").value;
+
+        var months =
+            parseInt(
+                document.getElementById("EMIMonths").value
+            );
+
+        var remaining = total - down;
+
+        if (emiOption == "EMI") {
+
+            var emi = remaining / months;
+
+            document.getElementById("MonthlyEMI").value =
+                "₹" + emi.toFixed(2);
+
+        }
+        else {
+
+            document.getElementById("MonthlyEMI").value =
+                "No EMI";
+
+        }
+    }
+
+</script>
+
+<script>
+
+    var options = {
+        // "key": "rzp_test_SugF0uSXEM4GaB",
+        "amount": "50000",
+        "currency": "INR",
+        "name": "Bike Showroom",
+        "description": "Bike Payment",
+
+            method: {
+        upi: true,
+        card: true,
+        netbanking: true,
+        wallet: true
+    },
+
+        "handler": function (response){
+
+            window.location.href =
+            '/Bike/PaymentSuccess?paymentId='
+            + response.razorpay_payment_id;
+        }
+    };
+
+    var rzp1 = new Razorpay(options);
+
+    document.getElementById('rzp-button1').onclick = function(e){
+
+        rzp1.open();
+
+        e.preventDefault();
+    }
+
+</script>

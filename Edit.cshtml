@@ -1,94 +1,129 @@
 ﻿@model BikeShowroom.Models.Bike
 
-<h2>Edit Bike</h2>
+<div class="container mt-5">
 
-<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <h2>Edit Bike</h2>
 
-    <input type="hidden" asp-for="BikeId" />
+    <form asp-action="Edit"
+          method="post"
+          enctype="multipart/form-data">
 
-    <div class="mb-3">
-        <label>Name</label>
-        <input asp-for="Name" class="form-control" />
-    </div>
+        <input type="hidden" asp-for="BikeId" />
 
-    <div class="mb-3">
-        <label>Type</label>
+        <div class="mb-3">
+            <label>Name</label>
 
-        <select asp-for="Type" class="form-control">
+            <input asp-for="Name"
+                   class="form-control" />
+        </div>
 
-            <option value="Motorcycle">Motorcycle</option>
+        <div class="mb-3">
+            <label>Type</label>
 
-            <option value="Scooter">Scooter</option>
+            <select asp-for="Type"
+                    class="form-control">
 
-        </select>
-    </div>
+                <option value="Motorcycle">Motorcycle</option>
 
-    <div class="mb-3">
-        <label>Engine</label>
-        <input asp-for="EngineCC" class="form-control" />
-    </div>
+                <option value="Scooter">Scooter</option>
 
-    <div class="mb-3">
-        <label>Mileage</label>
-        <input asp-for="Mileage" class="form-control" />
-    </div>
+            </select>
+        </div>
 
-    <div class="mb-3">
-        <label>Price</label>
-        <input asp-for="Price" class="form-control" />
-    </div>
+        <!-- ENGINE -->
 
-    <div class="mb-3">
-        <label>Description</label>
+        <div class="mb-3">
 
-        <textarea asp-for="Description"
-                  class="form-control"
-                  rows="4"></textarea>
-    </div>
+            <label>Engine</label>
 
-    @* <div class="mb-3"> *@
-    @*     <label>Colour</label> *@
+            <input asp-for="EngineCC"
+                   class="form-control" />
 
-    @*     <select asp-for="Colour" class="form-control"> *@
+        </div>
 
-    @*         <option value="">Select Colour</option> *@
+        <!-- MILEAGE -->
 
-    @*         <option>Red</option> *@
-    @*         <option>Black</option> *@
-    @*         <option>Blue</option> *@
-    @*         <option>White</option> *@
-    @*         <option>Grey</option> *@
-    @*         <option>Green</option> *@
+        <div class="mb-3">
 
-    @*     </select> *@
-    @* </div> *@
+            <label>Mileage</label>
 
-    <div class="mb-3">
+            <input asp-for="Mileage"
+                   class="form-control" />
 
-        <label>Current Image</label>
-        <br />
+        </div>
 
-        <img src="@Model.Image"
-             width="150"
-             class="mb-2" />
+        <!-- DESCRIPTION -->
 
-    </div>
+        <div class="mb-3">
 
-    <div class="mb-3">
+            <label>Description</label>
 
-        <label>Upload New Image</label>
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"></textarea>
 
-        <input type="file"
-               name="imageFile"
-               class="form-control" />
+        </div>
 
-    </div>
+        <!-- PRICE -->
 
-    <button type="submit"
-            class="btn btn-primary">
+        <div class="mb-3">
 
-        Update
+            <label>Price</label>
 
-    </button>
+            <input asp-for="Price"
+                   class="form-control" />
 
-</form>
+        </div>
+
+        <!-- IMAGE -->
+
+        <div class="mb-3">
+
+            <label>Current Image</label>
+
+            <br />
+
+            <img src="@Model.Image"
+                 width="150"
+                 class="mb-2" />
+
+            <input type="hidden"
+                   asp-for="Image" />
+
+            <input type="file"
+                   name="imageFile"
+                   class="form-control" />
+
+        </div>
+
+        <!-- COLOUR -->
+
+        @* <div class="mb-3"> *@
+
+        @*     <label>Colour</label> *@
+
+        @*     <select asp-for="Colour" *@
+        @*             class="form-control"> *@
+
+        @*         <option value="">Select Colour</option> *@
+
+        @*         <option>Red</option> *@
+        @*         <option>Black</option> *@
+        @*         <option>Blue</option> *@
+        @*         <option>White</option> *@
+        @*         <option>Grey</option> *@
+        @*         <option>Green</option> *@
+
+        @*     </select> *@
+
+        @* </div> *@
+
+        <button class="btn btn-primary">
+
+            Update
+
+        </button>
+
+    </form>
+
+</div>

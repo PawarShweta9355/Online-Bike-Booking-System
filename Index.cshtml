@@ -1,151 +1,229 @@
-﻿@* @model IEnumerable<BikeShowroom.Models.Bike> *@
+﻿@model IEnumerable<BikeShowroom.Models.Bike>
 
-@* <h2>Admin Panel - Bikes</h2> *@
+<div class="container mt-4">
+    <div class="row">
 
-@* <a asp-action="Create" class="btn btn-primary mb-3">Add New Bike</a> *@
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-lg h-100">
 
-@* <table class="table table-bordered"> *@
-@*     <thead> *@
-@*         <tr> *@
-@*             <th>Image</th> *@
-@*             <th>Name</th> *@
-@*             <th>Type</th> *@
-@*             <th>Price</th> *@
-@*             <th>Action</th> *@
-@*         </tr> *@
-@*     </thead> *@
+                    <!-- BIKE IMAGE -->
+                    <img src="@item.Image" class="card-img-top"
+                         style="height:220px; object-fit:cover;" />
 
-@*     <tbody> *@
-@*         @foreach (var bike in Model) *@
-@*         { *@
-@*             <tr> *@
-@*                 <td> *@
-@*                     <img src="/@bike.Image" width="100" /> *@
-@*                 </td> *@
-@*                 <td>@bike.Name</td> *@
-@*                 <td>@bike.Type</td> *@
-@*                 <td>@bike.PricePerDay</td> *@
+                    <div class="card-body text-center">
 
-@*                 <td> *@
-@*                     <a asp-action="Edit" asp-route-id="@bike.BikeId" class="btn btn-warning">Edit</a> *@
+                        <!-- NAME -->
+                        <h4>@item.Name</h4>
 
-@*                     <a asp-action="Delete" asp-route-id="@bike.BikeId" class="btn btn-danger">Delete</a> *@
+                        <!-- PRICE -->
+                        <h5 class="text-success">₹ @item.Price</h5>
 
-@*                     <a href="/Admin/CustomerList" class="btn btn-primary"> *@
-@*                         View Customers *@
-@*                     </a> *@
+                        <!-- DETAILS -->
+                        <p>
+                            <b>Engine:</b> @item.EngineCC <br />
+                            <b>Mileage:</b> @item.Mileage <br />
+                            <b>Color:</b> @item.Colour
+                        </p>
 
-@*                     <a href="/Admin/PaymentHistory" class="btn btn-success"> *@
-@*                         View Payments *@
-@*                      </a>  *@
-@*                 </td> *@
-@*             </tr> *@
-@*         } *@
-@*     </tbody> *@
-@* </table> *@
+                        <!-- DESCRIPTION -->
+                        <p class="text-muted">
+                            @item.Description
+                        </p>
 
+                        <!-- BUTTON -->
+                        <a asp-action="Details"
+                           asp-route-id="@item.BikeId"
+                           class="btn btn-primary">
+                            View Details
+                        </a>
 
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+</div>
 
 
-
-@model BikeShowroom.Models.AdminDashboardVM
-
-<h2>Admin Dashboard</h2>
-
-<!-- ================= BIKES ================= -->
-<h3>Bikes</h3>
-
-<table class="table table-bordered">
-    <tr>
-        <th>Image</th>
-        <th>Name</th>
-        <th>Type</th>
-        <th>Price</th>
-    </tr>
-
-    @foreach (var bike in Model.Bikes)
-    {
-        <tr>
-            <td><img src="@bike.Image" width="100" /></td>
-            <td>@bike.Name</td>
-            <td>@bike.Type</td>
-            <td>₹@bike.Price</td>
-        </tr>
-    }
-</table>
 
 <hr />
 
-<!-- ================= CUSTOMERS ================= -->
-<h3>Customer Details</h3>
+@* <div class="container mt-5"> *@
+@*     <h2 class="text-center mb-4">Our Showroom Services</h2> *@
 
-<table class="table table-bordered">
-    <tr>
-        <th>Name</th>
-        <th>Mobile</th>
-        <th>BikeId</th>
-        <th>Aadhaar</th>
-        <th>PAN</th>
-        <th>Passbook</th>
-    </tr>
+@*     <div class="row text-center"> *@
 
-    @foreach (var c in Model.Customers)
-    {
-        <tr>
-            <td>@c.CustomerName</td>
-            <td>@c.Mobile</td>
-            <td>@c.BikeId</td>
+@*         <div class="col-md-3"> *@
+@*             <h5>AMC</h5> *@
+@*             <p>Annual Maintenance Contract</p> *@
+@*         </div> *@
 
-            <td>
-                @if (!string.IsNullOrEmpty(c.AadhaarImage))
-                {
-                    <img src="@c.AadhaarImage" width="80" />
-                }
-            </td>
+@*         <div class="col-md-3"> *@
+@*             <h5>RSA</h5> *@
+@*             <p>24x7 Road Side Assistance</p> *@
+@*         </div> *@
 
-            <td>
-                @if (!string.IsNullOrEmpty(c.PanImage))
-                {
-                    <img src="@c.PanImage" width="80" />
-                }
-            </td>
+@*         <div class="col-md-3"> *@
+@*             <h5>Pickup & Drop</h5> *@
+@*             <p>Doorstep Service Facility</p> *@
+@*         </div> *@
 
-            <td>
-                @if (!string.IsNullOrEmpty(c.PassbookImage))
-                {
-                    <img src="@c.PassbookImage" width="80" />
-                }
-            </td>
-        </tr>
-    }
-</table>
+@*         <div class="col-md-3"> *@
+@*             <h5>Warranty</h5> *@
+@*             <p>5 Years Standard Warranty</p> *@
+@*         </div> *@
 
-<hr />
+@*     </div> *@
+@* </div> *@
 
-<!-- ================= PAYMENTS ================= -->
-<h3>Payment History</h3>
 
-<table class="table table-bordered">
-    <tr>
-        <th>Name</th>
-        <th>Mobile</th>
-        <th>BikeId</th>
-        <th>Amount</th>
-        <th>Down Payment</th>
-        <th>Remaining</th>
-        <th>Date</th>
-    </tr>
+<section class="container mt-5 mb-5">
+    <h2 class="text-center mb-4">Our Showroom Services</h2>
 
-    @foreach (var p in Model.Payments)
-    {
-        <tr>
-            <td>@p.FullName</td>
-            <td>@p.Mobile</td>
-            <td>@p.BikeId</td>
-            <td>₹@p.Amount</td>
-            <td>₹@p.DownPayment</td>
-            <td>₹@p.RemainingAmount</td>
-            <td>@p.PaymentDate</td>
-        </tr>
-    }
-</table>
+    <p class="text-center text-muted mb-5" style="max-width:800px; margin:auto;">
+        Welcome to our premium bike showroom where we provide top-quality motorcycles along with
+        excellent customer service. Our goal is to ensure a smooth and satisfying experience for every
+        customer, from choosing the perfect bike to after-sales support.
+    </p>
+
+    <div class="row text-center">
+
+        <!-- AMC -->
+        <div class="col-md-3 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+                <h5 class="fw-bold">AMC</h5>
+                <p class="text-muted">
+                    TVS AMC is a smart service plan that ensures your bike stays in top condition throughout the year. 
+                    It includes regular servicing, periodic check-ups, and discounts on genuine parts and engine oil. 
+                    With AMC, you get priority service, reduced maintenance costs, and expert care from trained technicians.
+                    This plan helps improve bike performance, increases engine life, and gives you a hassle-free riding experience.
+                </p>
+            </div>
+        </div>
+
+        <!-- RSA -->
+        <div class="col-md-3 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+                <h5 class="fw-bold">24x7 Roadside Assistance</h5>
+                <p class="text-muted">
+                    Our 24x7 Roadside Assistance service ensures you get immediate help anytime,
+                    anywhere. Whether you face a breakdown, flat tyre, battery issue, or fuel emergency, 
+                    our support team is just a call away. We provide quick on-site assistance and towing services if needed, 
+                    ensuring your safety and minimizing downtime.
+                    Ride with confidence knowing help is available round the clock.
+                </p>
+            </div>
+        </div>
+
+        <!-- Pickup & Drop -->
+        <div class="col-md-3 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+                <h5 class="fw-bold">Pickup & Drop</h5>
+                <p class="text-muted">
+                    Our Pickup & Drop service offers a convenient and hassle-free way to get your bike serviced 
+                    without visiting the service center. We pick up your bike from your location and deliver it 
+                    back after servicing. This saves your time and ensures your bike gets professional care while 
+                    you stay relaxed at home or work.
+                </p>
+            </div>
+        </div>
+
+        <!-- Warranty -->
+        <div class="col-md-3 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+                <h5 class="fw-bold">1 Years Warranty</h5>
+                <p class="text-muted">
+                    Enjoy long-term peace of mind with our extended warranty plans
+                    covering major components and services. Our 1 Year Bike Warranty provides complete
+                    peace of mind by covering your bike against manufacturing defects and unexpected 
+                    issues. During the warranty period, you get access to authorized servicing, genuine
+                    parts replacement, and expert support at no extra cost. This ensures reliable performance,
+                    reduced repair expenses, and a worry-free riding experience.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- EXTRA INFO SECTION -->
+    <section class="why-choose">
+        <div class="container">
+            <h2>Why Choose Our Showroom?</h2>
+            <p>
+                At our TVS showroom, we are committed to delivering a premium and trustworthy experience for every customer.
+                From the latest TVS bikes to expert service support, we ensure quality, transparency, and complete customer satisfaction.
+            </p>
+
+            <div class="feature">
+                <h5><strong>✔ Authorized TVS Dealer</strong></h5>
+                <p>
+                    We are an authorized TVS showroom offering genuine bikes, certified services, and original spare parts directly from TVS Motor Company.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h5><strong>✔ Wide Range of TVS Bikes</strong></h5>
+                <p>
+                    Explore the latest models with advanced features, stylish designs, and powerful performance to suit every rider’s needs.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h5><strong>✔ Genuine Parts & Engine Oil</strong></h5>
+                <p>
+                    We use only original TVS spare parts and recommended engine oil to maintain your bike’s performance and durability.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h5><strong>✔ Expert Technicians</strong></h5>
+                <p>
+                    Our trained and certified technicians provide professional servicing and accurate maintenance using modern tools and technology.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h5><strong>✔ Affordable Pricing & Offers</strong></h5>
+                <p>
+                    We provide competitive pricing, easy finance options, and exciting offers to make your purchase budget-friendly.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h5><strong>✔ Customer-Centric Approach</strong></h5>
+                <p>
+                    Your satisfaction is our priority. We ensure transparent communication, quick service, and complete support at every step.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h5><strong>✔ Complete After-Sales Support</strong></h5>
+                <p>
+                    From regular servicing to roadside assistance, AMC plans, and warranty support — we’ve got you covered.
+                </p>
+            </div>
+
+        </div>
+    </section>
+    <!-- EXTRA FEATURES -->
+    <div class="row mt-5 text-center">
+        <div class="col-md-4">
+            <h6 class="fw-bold">✔ Easy EMI Options</h6>
+            <p class="text-muted">Flexible EMI plans available for all customers.</p>
+        </div>
+
+        <div class="col-md-4">
+            <h6 class="fw-bold">✔ Test Ride Available</h6>
+            <p class="text-muted">Try before you buy with free test rides.</p>
+        </div>
+
+        <div class="col-md-4">
+            <h6 class="fw-bold">✔ Instant Booking</h6>
+            <p class="text-muted">Book your bike instantly with quick payment process.</p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,147 @@
+﻿@model BikeShowroom.Models.Bike
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <img src="@Url.Content(Model.Image)" class="img-fluid" />
+        </div>
+
+        <div class="text-center">
+
+            <img id="bikeImg"
+                 src="@Model.Image"
+                 style="width:400px; height:auto;" />
+
+
+            <br><br>
+
+            @* <button class="btn btn-secondary" onclick="rotateLeft()">⟲ Left</button> *@
+            @* <button class="btn btn-secondary" onclick="rotateRight()">⟳ Right</button> *@
+            @* <button class="btn btn-secondary" onclick="rotateUp()">↑ Up</button> *@
+            @* <button class="btn btn-secondary" onclick="rotateDown()">↓ Down</button> *@
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h2>@Model.Name</h2>
+
+            <br>
+
+             @* <select class="form-control w-25 mx-auto"  *@
+             @*         onchange="changeColor(this.value)">  *@
+
+             @*    <option value="">Select Color</option>  *@
+             @*     <option value="hue-rotate(0deg)">Red</option>  *@
+             @*     <option value="hue-rotate(180deg)">Blue</option>  *@
+             @*    <option value="grayscale(100%)">Black</option>  *@
+             @*    <option value="brightness(150%)">White</option>  *@
+
+             @* </select>  *@
+
+            <p><b>Type:</b> @Model.Type</p>
+
+            <p><b>Engine:</b> @Model.EngineCC</p>
+
+            <p><b>Mileage:</b> @Model.Mileage</p>
+
+            @* <p><b>Color:</b> @Model.Colour</p> *@
+
+            <p><b>Description:</b> @Model.Description</p>
+
+            @* <h4 class="text-success"> *@
+            @*     Price: ₹@Model.Price *@
+            @* </h4> *@
+
+            <h4 class="text-success">
+                Price: ₹@(Model.Price != 0 ? Model.Price : Model.Price)
+            </h4>
+
+
+            @* <a asp-controller="Bike" *@
+            @*    asp-action="CustomerForm" *@
+            @*    asp-route-id="@Model.BikeId" *@
+            @*    class="btn btn-dark"> *@
+
+            @*     Next *@
+            @* </a> *@
+
+            <a href="/Bike/CustomerForm/@Model.BikeId"
+               class="btn btn-success">
+                Next
+            </a>
+
+            @* <a href="/Bike/Payment/@Model.BikeId" class="btn btn-primary"> *@
+            @*     Proceed To Payment *@
+            @* </a> *@
+
+             <a href="/Bike/AddToCart/@Model.BikeId" class="btn btn-primary"> 
+                Add To Cart 
+            </a> 
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+      @* javascript *@
+
+<script>
+    let angle = 0;
+    let yMove = 0;
+
+    function rotateLeft() {
+        angle -= 90;
+        document.getElementById("bikeImg").style.transform =
+            `rotate(${angle}deg) translateY(${yMove}px)`;
+    }
+
+    function rotateRight() {
+        angle += 90;
+        document.getElementById("bikeImg").style.transform =
+            `rotate(${angle}deg) translateY(${yMove}px)`;
+    }
+
+    function rotateUp() {
+        yMove -= 20;
+        document.getElementById("bikeImg").style.transform =
+            `rotate(${angle}deg) translateY(${yMove}px)`;
+    }
+
+    function rotateDown() {
+        yMove += 20;
+        document.getElementById("bikeImg").style.transform =
+            `rotate(${angle}deg) translateY(${yMove}px)`;
+    }
+</script>
+
+<script>
+    function changeColor(filter) {
+        document.getElementById("bikeImg").style.filter = filter;
+    }
+</script>
+
+<script>
+    function changeImage(element) {
+        document.getElementById("mainBikeImage").src = element.src;
+    }
+</script>
+
+
+<script>
+    function changeImage(element) {
+        document.getElementById("mainBikeImage").src = element.src;
+
+        document.querySelectorAll('.color-thumb').forEach(img => {
+            img.style.border = "none";
+        });
+
+        element.style.border = "2px solid black";
+    }
+</script>
