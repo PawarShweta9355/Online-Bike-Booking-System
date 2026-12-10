@@ -1,23 +1,79 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@* @* @{ *@ 
+@* @*     ViewData["Title"] = "Home Page"; *@ 
+@* @* } *@ 
+
+@* @* <div class="text-center"> *@ 
+@* @*     <h1 class="display-4">Welcome</h1> *@ 
+@* @*     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p> *@ 
+@* @* </div> *@ 
+
 @{
+    ViewData["Title"] = "Home";
 }
-@model IEnumerable<BikeShowroom.Models.Bike>
 
-<h2 class="mt-4 text-center">My Cart</h2>
-
-@if (Model != null)
-{
-    foreach (var bike in Model)
-    {
-        <div class="container text-center">
-            <h4>@bike.Name</h4>
-            <p>₹ @bike.BookingAmount</p>
-        </div>
+<style>
+    .hero-section {
+        height: 90vh;
+        background: url('/images/hero-bike.jpg') no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
-}
-else
-{
-    <p class="text-center">Cart is empty</p>
-}
+
+    .hero-content {
+        background: rgba(0,0,0,0.6);
+        padding: 40px;
+        color: white;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+        .hero-content h1 {
+            font-size: 60px;
+            font-weight: bold;
+        }
+</style>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Ride Your Dream</h1>
+        <p>Premium Bikes & Scooters</p>
+        <a href="/Bike/Motorcycles" class="btn btn-primary btn-lg">Explore Now</a>
+    </div>
+</div>
+
+@* <div class="container mt-5 text-center"> *@
+<div class="showroom-section">
+    <h3 class="fw-bold mb-3">Visit Our Showroom</h3>
+
+    <p style="font-size:18px;">
+        📍 <b>TVS Bike Showroom</b><br />
+        Karjat Rashin Road,<br />
+        Tal: Karjat, PIN :414402<br />
+        Dist: Ahilyanagar
+    </p>
+
+    <div class="container mt-5">
+        <div class="card shadow-lg p-4 text-center">
+
+            <h3 class="fw-bold">🏍️ TVS Showroom</h3>
+
+            <p class="mt-3">
+                Experience premium bikes, expert service, and trusted support at our showroom.
+                Visit us for test rides, servicing, and exclusive offers.
+            </p>
+
+            <hr />
+
+            <p>
+                📍  Karjat Ground Floor, Rashin Road, Gaykarwadi, Karjat, Bhandewadi, Maharashtra 414402
+            </p>
+
+            <a href="https://maps.app.goo.gl/d3Wc5fjUNGWC7w1Z8?g_st=aw"
+               target="_blank"
+               class="btn btn-primary">
+                Get Directions
+            </a>
+
+        </div>
+    </div>

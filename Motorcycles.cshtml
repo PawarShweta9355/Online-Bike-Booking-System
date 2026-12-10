@@ -1,47 +1,37 @@
-﻿@model IEnumerable<BikeShowroom.Models.Bike>
-
-@if (ViewBag.Message != null)
-{
-    <div class="alert alert-danger text-center mt-4">
-
-        <h4>@ViewBag.Message</h4>
-
-    </div>
+﻿@{
+    var bikes = ViewBag.Bikes;
 }
 
-<div class="container mt-5">
+<div class="container mt-4">
     <div class="row">
-        @foreach (var bike in Model)
+
+        @foreach (var bike in bikes)
         {
-            <div class="col-md-4 mb-4">
-                <div class="card shadow" style="width: 18rem;">
-                    <h3>@bike.Name</h3>
+            <div class="col-md-4">
 
-                    <h4>₹ @bike.Price</h4>
+                <div class="card mb-4">
 
-                    <img src="@Url.Content(bike.Image)" class="card-img-top" style="height:200px; object-fit:cover;" />
+                    @* <img src="@bike.Image" class="card-img-top" style="height:200px">  *@
+                    <img src="@Url.Content(bike.Image)" class="card-img-top">
+                    <div class="card-body">
 
-                    <div class="card-body text-center">
-                        <h5 class="card-title">@bike.Name</h5>
+                        <h5>@bike.Name</h5>
 
-                        <p><b>Type:</b> @bike.Type</p>
+                        <p>Engine : @bike.EngineCC</p>
 
-                        <p><b>Engine:</b> @bike.EngineCC</p>
+                        <p>Mileage : @bike.Mileage</p>
 
-                        <p><b>Mileage:</b> @bike.Mileage</p>
+                        <p>₹@bike.PricePerDay / Day</p>
 
-                        <p><b>Price:</b> ₹@bike.Price / Day</p>
-
-                        <a href="/Bike/AddToCart/@bike.BikeId" class="btn btn-dark">
+                        <a href="#" class="btn btn-primary">
                             Add To Cart
                         </a>
-                       <a href="/Bike/Details/@bike.BikeId" class="btn btn-success mt-2">
-                            Buy Now
-                        </a>
-                    </div>
 
+                    </div>
                 </div>
+
             </div>
         }
+
     </div>
 </div>

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<BikeShowroom.Models.Bike>
+
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <a href="/Bike/Create" class="btn btn-success mb-3">Add New Bike</a>
+
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var bike in Model)
+            {
+                <tr>
+
+                    <td>
+                         <img src="@Url.Content(bike.Image)" width="80" /> 
+                        @* <img src="@bike.Image" width="120" /> *@
+
+                    </td>
+
+                    <td>@bike.Name</td>
+                    <td>@bike.Type</td>
+                    <td>₹@bike.Price</td>
+
+                    <td>
+
+                        <a href="/Bike/Edit/@bike.BikeId" class="btn btn-primary btn-sm">Edit</a>
+
+                        <a href="/Bike/Delete/@bike.BikeId" class="btn btn-danger btn-sm">Delete</a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
