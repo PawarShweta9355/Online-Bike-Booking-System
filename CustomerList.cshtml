@@ -1,0 +1,48 @@
+﻿@model IEnumerable<BikeShowroom.Models.CustomerDetails>
+
+<h2>Customer Details</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Bike Id</th>
+            <th>Aadhaar</th>
+            <th>PAN</th>
+            <th>Passbook</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CustomerName</td>
+                <td>@item.Mobile</td>
+                <td>@item.BikeId</td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(item.AadhaarImage))
+                    {
+                        <img src="@item.AadhaarImage" width="100" />
+                    }
+                </td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(item.PanImage))
+                    {
+                        <img src="@item.PanImage" width="100" />
+                    }
+                </td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(item.PassbookImage))
+                    {
+                        <img src="@item.PassbookImage" width="100" />
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

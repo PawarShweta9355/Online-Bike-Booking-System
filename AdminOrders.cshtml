@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Order>
+
+<table class="table">
+
+    <tr>
+        <th>Name</th>
+        <th>Bike</th>
+        <th>Price</th>
+        <th>Payment</th>
+        <th>Date</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+
+        <tr>
+
+            <td>@item.CustomerName</td>
+
+            <td>@item.BikeName</td>
+
+            <td>@item.Price</td>
+
+            <td>@item.PaymentMethod</td>
+
+            <td>@item.OrderDate</td>
+
+        </tr>
+
+    }
+
+</table>

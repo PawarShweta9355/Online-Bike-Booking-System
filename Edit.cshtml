@@ -1,0 +1,94 @@
+﻿@model BikeShowroom.Models.Bike
+
+<h2>Edit Bike</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="BikeId" />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Type</label>
+
+        <select asp-for="Type" class="form-control">
+
+            <option value="Motorcycle">Motorcycle</option>
+
+            <option value="Scooter">Scooter</option>
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Engine</label>
+        <input asp-for="EngineCC" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Mileage</label>
+        <input asp-for="Mileage" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="4"></textarea>
+    </div>
+
+    @* <div class="mb-3"> *@
+    @*     <label>Colour</label> *@
+
+    @*     <select asp-for="Colour" class="form-control"> *@
+
+    @*         <option value="">Select Colour</option> *@
+
+    @*         <option>Red</option> *@
+    @*         <option>Black</option> *@
+    @*         <option>Blue</option> *@
+    @*         <option>White</option> *@
+    @*         <option>Grey</option> *@
+    @*         <option>Green</option> *@
+
+    @*     </select> *@
+    @* </div> *@
+
+    <div class="mb-3">
+
+        <label>Current Image</label>
+        <br />
+
+        <img src="@Model.Image"
+             width="150"
+             class="mb-2" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Upload New Image</label>
+
+        <input type="file"
+               name="imageFile"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Update
+
+    </button>
+
+</form>

@@ -1,0 +1,151 @@
+﻿@* @model IEnumerable<BikeShowroom.Models.Bike> *@
+
+@* <h2>Admin Panel - Bikes</h2> *@
+
+@* <a asp-action="Create" class="btn btn-primary mb-3">Add New Bike</a> *@
+
+@* <table class="table table-bordered"> *@
+@*     <thead> *@
+@*         <tr> *@
+@*             <th>Image</th> *@
+@*             <th>Name</th> *@
+@*             <th>Type</th> *@
+@*             <th>Price</th> *@
+@*             <th>Action</th> *@
+@*         </tr> *@
+@*     </thead> *@
+
+@*     <tbody> *@
+@*         @foreach (var bike in Model) *@
+@*         { *@
+@*             <tr> *@
+@*                 <td> *@
+@*                     <img src="/@bike.Image" width="100" /> *@
+@*                 </td> *@
+@*                 <td>@bike.Name</td> *@
+@*                 <td>@bike.Type</td> *@
+@*                 <td>@bike.PricePerDay</td> *@
+
+@*                 <td> *@
+@*                     <a asp-action="Edit" asp-route-id="@bike.BikeId" class="btn btn-warning">Edit</a> *@
+
+@*                     <a asp-action="Delete" asp-route-id="@bike.BikeId" class="btn btn-danger">Delete</a> *@
+
+@*                     <a href="/Admin/CustomerList" class="btn btn-primary"> *@
+@*                         View Customers *@
+@*                     </a> *@
+
+@*                     <a href="/Admin/PaymentHistory" class="btn btn-success"> *@
+@*                         View Payments *@
+@*                      </a>  *@
+@*                 </td> *@
+@*             </tr> *@
+@*         } *@
+@*     </tbody> *@
+@* </table> *@
+
+
+
+
+
+@model BikeShowroom.Models.AdminDashboardVM
+
+<h2>Admin Dashboard</h2>
+
+<!-- ================= BIKES ================= -->
+<h3>Bikes</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Price</th>
+    </tr>
+
+    @foreach (var bike in Model.Bikes)
+    {
+        <tr>
+            <td><img src="@bike.Image" width="100" /></td>
+            <td>@bike.Name</td>
+            <td>@bike.Type</td>
+            <td>₹@bike.Price</td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<!-- ================= CUSTOMERS ================= -->
+<h3>Customer Details</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Mobile</th>
+        <th>BikeId</th>
+        <th>Aadhaar</th>
+        <th>PAN</th>
+        <th>Passbook</th>
+    </tr>
+
+    @foreach (var c in Model.Customers)
+    {
+        <tr>
+            <td>@c.CustomerName</td>
+            <td>@c.Mobile</td>
+            <td>@c.BikeId</td>
+
+            <td>
+                @if (!string.IsNullOrEmpty(c.AadhaarImage))
+                {
+                    <img src="@c.AadhaarImage" width="80" />
+                }
+            </td>
+
+            <td>
+                @if (!string.IsNullOrEmpty(c.PanImage))
+                {
+                    <img src="@c.PanImage" width="80" />
+                }
+            </td>
+
+            <td>
+                @if (!string.IsNullOrEmpty(c.PassbookImage))
+                {
+                    <img src="@c.PassbookImage" width="80" />
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<!-- ================= PAYMENTS ================= -->
+<h3>Payment History</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Mobile</th>
+        <th>BikeId</th>
+        <th>Amount</th>
+        <th>Down Payment</th>
+        <th>Remaining</th>
+        <th>Date</th>
+    </tr>
+
+    @foreach (var p in Model.Payments)
+    {
+        <tr>
+            <td>@p.FullName</td>
+            <td>@p.Mobile</td>
+            <td>@p.BikeId</td>
+            <td>₹@p.Amount</td>
+            <td>₹@p.DownPayment</td>
+            <td>₹@p.RemainingAmount</td>
+            <td>@p.PaymentDate</td>
+        </tr>
+    }
+</table>
